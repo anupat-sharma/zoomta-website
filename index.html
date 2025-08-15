@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hyper — Modern Landing</title>
+  <meta name="description" content="A clean, fast, responsive one‑page website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#0b1226; --bg3:#111d3a;
+      --txt:#e7ebff; --muted:#a4b0d9; --brand:#7c9aff; --brand2:#6ef3ff;
+      --card:#12162a; --card2:#0e1326; --border:#1d2747;
+      --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;color:var(--txt);background:radial-gradient(1200px 800px at 20% -10%, #1a2146 0, transparent 60%),
+      radial-gradient(900px 600px at 120% 10%, #0d5b6a 0, transparent 50%),
+      linear-gradient(120deg,var(--bg1),var(--bg2) 50%, var(--bg3));
+      overflow-x:hidden}
+
+    /* Glass header */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(10px);background:rgba(10,14,35,.5);border-bottom:1px solid var(--border)}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px}
+    nav{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+    .logo{font-weight:800;letter-spacing:.4px}
+    .logo b{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-links{display:flex;gap:18px}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+    .nav-links a:hover{color:var(--txt)}
+    .menu-btn{display:none;border:1px solid var(--border);padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);color:var(--txt)}
+
+    /* Hero */
+    .hero{position:relative;padding:90px 0 70px;}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+    h1{font-size:clamp(2rem, 6vw, 3.2rem);line-height:1.08;margin:0 0 14px}
+    .lead{color:var(--muted);font-size:1.05rem;max-width:52ch}
+    .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;border:1px solid var(--border);cursor:pointer;text-decoration:none;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#081021;border:0}
+    .btn.ghost{background:rgba(255,255,255,.03);color:var(--txt)}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--border);box-shadow:var(--shadow);border-radius:var(--radius)}
+    .hero .preview{padding:18px}
+    .phone{aspect-ratio:9/19;border-radius:28px;border:1px solid #253057;background:linear-gradient(180deg,#0b1226,#101a3a);padding:14px;position:relative}
+    .feed{display:grid;gap:12px}
+    .post{background:#0e1533;border:1px solid #1c2750;border-radius:18px;overflow:hidden}
+    .post img{width:100%;display:block}
+    .post .meta{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#c9d4ff;font-size:.9rem}
+
+    /* Section */
+    section{padding:70px 0;border-top:1px solid var(--border)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:18px}
+    .feature h3{margin:4px 0 8px}
+    .muted{color:var(--muted)}
+
+    /* CTA band */
+    .band{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;margin-top:24px}
+    footer{padding:40px 0;color:var(--muted)}
+
+    /* Floating shapes background */
+    .floaters{position:fixed;inset:0;pointer-events:none;z-index:-1}
+    .floater{position:absolute;width:28vmin;height:28vmin;border-radius:50%;filter:blur(40px);opacity:.45;mix-blend-mode:screen;animation: drift 26s linear infinite}
+    .f1{background:#3b82f6;left:8%;top:18%}
+    .f2{background:#06b6d4;right:12%;top:10%;animation-duration:32s}
+    .f3{background:#8b5cf6;left:15%;bottom:8%;animation-duration:38s}
+    @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}100%{transform:translate(0,0)}}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr 1fr}
+      .band{flex-direction:column;text-align:center}
+    }
+    @media (max-width: 640px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex}
+      .features{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- floating animated blobs -->
+  <div class="floaters">
+    <div class="floater f1"></div>
+    <div class="floater f2"></div>
+    <div class="floater f3"></div>
+  </div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Hyper<b>Site</b></div>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.drawer').classList.toggle('open')">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- mobile drawer -->
+  <div class="drawer" style="position:fixed;inset:64px 12px auto;transform:translateY(-20px);opacity:0;pointer-events:none;transition:.25s;">
+    <div class="card" style="padding:12px 14px;border-radius:16px;background:rgba(10,14,35,.9)">
+      <a href="#features" onclick="closeDrawer()" style="display:block;padding:10px 6px;color:var(--txt);text-decoration:none">Features</a>
+      <a href="#work" onclick="closeDrawer()" style="display:block;padding:10px 6px;color:var(--txt);text-decoration:none">Work</a>
+      <a href="#contact" onclick="closeDrawer()" style="display:block;padding:10px 6px;color:var(--txt);text-decoration:none">Contact</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="grid">
+        <div>
+          <h1>Launch your idea with a slick, fast website.</h1>
+          <p class="lead">This one‑page template is perfect for a product, portfolio, or college project. Clean layout, animated background, and ready‑to‑deploy in minutes.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Get a Website</a>
+            <a class="btn ghost" href="#work">See Work</a>
+          </div>
+        </div>
+        <div class="card preview">
+          <div class="phone">
+            <div class="feed">
+              <article class="post">
+                <img alt="sample post" src="https://images.unsplash.com/photo-1520975922284-5cbf39a1b6a8?q=80&w=1200&auto=format&fit=crop"/>
+                <div class="meta"><span>hyper_gaming</span><span>❤ 1,248</span></div>
+              </article>
+              <article class="post">
+                <img alt="sample post" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"/>
+                <div class="meta"><span>zoomta.app</span><span>❤ 982</span></div>
+              </article>
+              <article class="post">
+                <img alt="sample post" src="https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?q=80&w=1200&auto=format&fit=crop"/>
+                <div class="meta"><span>build.daily</span><span>❤ 713</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 style="margin:0 0 12px">Features</h2>
+      <p class="muted" style="margin:0 0 18px">Speedy to customize. Looks premium. Works on mobile.</p>
+      <div class="features">
+        <div class="card feature">
+          <h3>Responsive</h3>
+          <p class="muted">Pixel‑perfect layout adapts to all screen sizes.</p>
+        </div>
+        <div class="card feature">
+          <h3>Animated</h3>
+          <p class="muted">Soft floating blobs add subtle motion and depth.</p>
+        </div>
+        <div class="card feature">
+          <h3>Launch‑ready</h3>
+          <p class="muted">Single HTML file. Deploy on GitHub Pages in minutes.</p>
+        </div>
+      </div>
+
+      <div class="card band">
+        <div>
+          <strong>Want this with your name & logo?</strong>
+          <div class="muted">I’ll swap content, colors, and sections as you like.</div>
+        </div>
+        <a class="btn primary" href="#contact">Request Customization</a>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 style="margin:0 0 12px">Recent Work</h2>
+      <p class="muted" style="margin:0 0 18px">A simple grid you can fill with your own projects.</p>
+      <div class="features">
+        <div class="card feature"><img alt="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" style="width:100%;border-radius:12px"/><h3>Portfolio</h3><p class="muted">Personal site for a developer.</p></div>
+        <div class="card feature"><img alt="thumb" src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop" style="width:100%;border-radius:12px"/><h3>Landing</h3><p class="muted">App launch micro‑site.</p></div>
+        <div class="card feature"><img alt="thumb" src="https://images.unsplash.com/photo-1547658719-8b3621d88c8b?q=80&w=1200&auto=format&fit=crop" style="width:100%;border-radius:12px"/><h3>Storefront</h3><p class="muted">Simple shop layout.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="margin:0 0 12px">Contact</h2>
+      <p class="muted" style="margin:0 14px 18px 0">Replace this form action with your email/endpoint. For now it opens your mail client.</p>
+      <form class="card" style="padding:18px" onsubmit="mailtoSubmit(event)">
+        <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr">
+          <label> Name<br><input required name="name" placeholder="Your name" class="input"></label>
+          <label> Email<br><input required type="email" name="email" placeholder="you@example.com" class="input"></label>
+        </div>
+        <label> Message<br><textarea required name="message" rows="5" placeholder="Tell me about your project" class="input" style="resize:vertical"></textarea></label>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+          <button type="reset" class="btn ghost">Reset</button>
+          <button class="btn primary" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <span>© <span id="year"></span> HyperSite. All rights reserved.</span>
+        <a href="#top" class="muted" style="text-decoration:none">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+    function closeDrawer(){ document.querySelector('.drawer').classList.remove('open'); }
+    const dr = document.querySelector('.drawer');
+    const style = document.createElement('style');
+    style.textContent = `.drawer.open{opacity:1;pointer-events:auto;transform:translateY(0)}`;
+    document.head.append(style);
+
+    // Mailto fallback
+    function mailtoSubmit(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = encodeURIComponent(data.get('name'));
+      const email = encodeURIComponent(data.get('email'));
+      const msg = encodeURIComponent(data.get('message'));
+      const subject = `Website Inquiry from ${name}`;
+      const body = `Email: ${email}%0D%0A%0D%0A${msg}`;
+      window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zoomta - Share Your Moments</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #ff4d4d, #ff9933);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 48px;
+            margin: 0;
+        }
+        header p {
+            font-size: 20px;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 40px 20px;
+            background: white;
+        }
+        .feature {
+            flex: 1 1 250px;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature img {
+            width: 60px;
+            margin-bottom: 15px;
+        }
+        .gallery {
+            padding: 40px 20px;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .gallery h2 {
+            margin-bottom: 20px;
+        }
+        .gallery img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            margin: 10px;
+            border-radius: 10px;
+        }
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 15px;
+            background: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .download-btn:hover {
+            background: #e63e3e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Zoomta</h1>
+        <p>Share Your Moments with the World</p>
+        <a href="https://play.google.com/store/apps/details?id=dummy" class="download-btn">Download App</a>
+    </header>
+
+    <section class="features">
+        <div class="feature">
+            <img src="https://img.icons8.com/fluency/96/camera.png" alt="Post Photos">
+            <h3>Post Photos & Videos</h3>
+            <p>Share your favorite moments instantly.</p>
+        </div>
+        <div class="feature">
+            <img src="https://img.icons8.com/fluency/96/like.png" alt="Like">
+            <h3>Like & Comment</h3>
+            <p>Engage with friends and family easily.</p>
+        </div>
+        <div class="feature">
+            <img src="https://img.icons8.com/fluency/96/user.png" alt="Profile">
+            <h3>Personalized Profile</h3>
+            <p>Create your own style and showcase it.</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2>App Screenshots</h2>
+        <img src="https://source.unsplash.com/random/250x250?selfie" alt="screenshot1">
+        <img src="https://source.unsplash.com/random/250x250?friends" alt="screenshot2">
+        <img src="https://source.unsplash.com/random/250x250?travel" alt="screenshot3">
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Zoomta. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+<div>
+  <h2 id="downloads">0</h2>
+  <p>Downloads</p>
+</div>
+
+<script>
+let count = 0;
+let target = 1000000;
+let counter = setInterval(() => {
+  count += 5000;
+  document.getElementById("downloads").innerText = count.toLocaleString();
+  if(count >= target) clearInterval(counter);
+}, 10);
+</script>
+<div class="social-icons">
+  <a href="#"><img src="facebook.svg"></a>
+  <a href="#"><img src="twitter.svg"></a>
+  <a href="#"><img src="instagram.svg"></a>
+</div>
+<body>
+   <!-- Black-Gold Section Start -->
+<section style="background-color: #000; color: gold; padding: 60px 20px; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Welcome to Zoomta</h2>
+    <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+        Your premium social media experience with a touch of gold.  
+        Share, connect, and shine like never before.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; margin-top: 40px; gap: 20px;">
+        <div style="background-color: #111; border: 1px solid gold; padding: 20px; border-radius: 10px; width: 250px;">
+            <h3 style="margin-bottom: 10px;">📸 Share Photos</h3>
+            <p>Post your moments with style and elegance.</p>
+        </div>
+        <div style="background-color: #111; border: 1px solid gold; padding: 20px; border-radius: 10px; width: 250px;">
+            <h3 style="margin-bottom: 10px;">💬 Connect</h3>
+            <p>Chat and engage with your friends instantly.</p>
+        </div>
+        <div style="background-color: #111; border: 1px solid gold; padding: 20px; border-radius: 10px; width: 250px;">
+            <h3 style="margin-bottom: 10px;">⭐ Grow</h3>
+            <p>Expand your audience and get recognized.</p>
+        </div>
+    </div>
+</section>
+<!-- Black-Gold Section End -->
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Gold Premium</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+            text-align: center;
+        }
+
+        /* Neon Gold Glow Text */
+        h1 {
+            color: gold;
+            text-shadow: 0 0 10px gold, 0 0 20px gold;
+            animation: glow 1.5s infinite alternate;
+            font-size: 2.5rem;
+            margin-top: 40px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px gold, 0 0 20px gold; }
+            to { text-shadow: 0 0 20px gold, 0 0 40px gold; }
+        }
+
+        /* Gold Glow Button */
+        .gold-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: gold;
+            color: black;
+            font-weight: bold;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 0 15px gold;
+            transition: 0.3s;
+            margin: 20px 0;
+        }
+
+        .gold-btn:hover {
+            box-shadow: 0 0 25px gold, 0 0 50px gold;
+        }
+
+        /* Gradient Divider */
+        .divider {
+            height: 5px;
+            background: linear-gradient(to right, black, gold, black);
+            margin: 30px 0;
+        }
+
+        /* Feature Cards */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: #111;
+            border: 1px solid gold;
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px gold;
+        }
+
+        .card h3 {
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✨ Welcome to Black Gold Premium ✨</h1>
+    <a href="#" class="gold-btn">Get Started 🚀</a>
+
+    <div class="divider"></div>
+
+    <div class="features">
+        <div class="card">
+            <h3>🔥 Feature One</h3>
+            <p>Luxury design and premium feel.</p>
+        </div>
+        <div class="card">
+            <h3>⚡ Feature Two</h3>
+            <p>Fast, responsive and stylish UI.</p>
+        </div>
+        <div class="card">
+            <h3>💎 Feature Three</h3>
+            <p>Exclusive black-gold theme for VIPs.</p>
+        </div>
+    </div>
+
+</body>
+</html>
